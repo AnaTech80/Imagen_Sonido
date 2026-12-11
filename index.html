@@ -116,6 +116,8 @@ main h2{margin:.2rem 0 .6rem;font-size:1.7rem;line-height:1.15}
 .layout{display:block}
 .side .toc{margin:0 0 1rem}
 .final .parte,.sa{border-color:var(--clap)}
+.comp a{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#E0185F,#7B2FD6);box-shadow:0 4px 14px rgba(123,47,214,.35);border:2px solid #FFD54A;transition:transform .15s}.comp a:hover,.comp a:focus-visible{transform:translateY(-2px)}.comp .ic{font-size:2.2rem;line-height:1}.comp .tx{flex:1;display:block}.comp .tx b{display:block;font-size:1.15rem}.comp small{display:block;opacity:.95;font-size:.88rem;line-height:1.35;margin-top:.15rem}.comp .go{font-size:1.6rem;font-weight:700}
+.prof{margin:1.2rem 0;border:2px dashed #7B2FD6;border-radius:10px;background:color-mix(in srgb,#7B2FD6 8%,var(--card));padding:.2rem 1rem}.prof summary{cursor:pointer;font-weight:700;padding:.7rem 0;color:#7B2FD6}.prof summary small{font-weight:400;color:var(--mute)}.prof h4{margin:1rem 0 .3rem}.toast-p{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:#101820;color:#fff;padding:.7rem 1.2rem;border-radius:99px;z-index:99;font-weight:650;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .sa-h{margin:2rem 0 .6rem;font-size:1.15rem}
 .sa a{display:grid;grid-template-columns:34px 56px 1fr;align-items:stretch;min-height:76px;color:inherit;text-decoration:none;background:color-mix(in srgb,var(--clap) 14%,var(--card));border:2px solid var(--clap);border-radius:8px;overflow:hidden}
 .sa .num{font-size:1.8rem}
@@ -163,7 +165,7 @@ main h2{margin:.2rem 0 .6rem;font-size:1.7rem;line-height:1.15}
 <button id="arriba" aria-label="Subir al inicio" title="Subir al inicio">↑</button>
 <script src="unidades.js"></script>
 <script>
-const V_INDEX="86";
+const V_INDEX="88";
 // Fuente de los bloques: currículo de Imagen y Sonido (GVA), Decreto 108/2022. Pendiente de revisión.
 const BLOQUES=[
  {t:"Imagen",g:[
@@ -195,7 +197,7 @@ const nb=i=>`Bloque ${i}. ${BLOQUES[i-1].t}`;
 function inicio(){
  const li=(u,i)=>`<li><a href="#/unidad/${i+1}"><span class="perf"></span><span class="num">${i+1}</span><span class="tit">${u.t}<small>${u.fase}</small></span></a></li>`;
  const fin=UNIDADES.findIndex(u=>u.f),uf=UNIDADES[fin];
- app.innerHTML='<ol class="strip">'+UNIDADES.map((u,i)=>u.f?"":li(u,i)).join("")+'</ol><h2 class="sa-h">Situación de Aprendizaje final</h2><div class="sa"><a href="#/unidad/'+(fin+1)+'"><span class="perf"></span><span class="num">🎬</span><span class="tit">'+uf.t+'<small>Aplicas todo lo aprendido en las siete unidades · Crear</small></span></a></div>'+ruletaHTML(1+Math.floor(Math.random()*8),true)+'<p class="pie">Recorrido del curso: analizar, preparar, grabar, retocar, montar y sonorizar; y, para terminar, crear tu cortometraje.</p><p><a class="back" href="#/bloques">Ver los 7 bloques de saberes</a></p><p><a class="back" href="#/interes">🌐 Páginas de interés: filmotecas, concursos y recursos</a></p><p><a class="back" href="#/cine">🎬 Cortos y películas para ver, por temática</a></p><p><a class="back" href="#/complementarias">🎞️ Actividades complementarias: proyecto «La bola negra»</a></p><p class="pie">Marco normativo: LOE modificada por la LOMLOE, Real Decreto 243/2022 y Decreto 108/2022 del Consell (Currículo de Bachillerato de la Comunitat Valenciana), modificado por el Decreto 103/2026.</p>';
+ app.innerHTML='<ol class="strip">'+UNIDADES.map((u,i)=>u.f?"":li(u,i)).join("")+'</ol><h2 class="sa-h">Situación de Aprendizaje final</h2><div class="sa"><a href="#/unidad/'+(fin+1)+'"><span class="perf"></span><span class="num">🎬</span><span class="tit">'+uf.t+'<small>Aplicas todo lo aprendido en las siete unidades · Crear</small></span></a></div><h2 class="sa-h">Actividades complementarias</h2><div class="comp"><a href="#/complementarias"><span class="ic" aria-hidden="true">🎞️</span><span class="tx"><b>Proyecto «La bola negra»</b><small>Del cine a la sala de montaje: ver, analizar y crear en equipo con lo aprendido en las unidades 1 y 2</small></span><span class="go" aria-hidden="true">→</span></a></div>'+ruletaHTML(1+Math.floor(Math.random()*8),true)+'<p class="pie">Recorrido del curso: analizar, preparar, grabar, retocar, montar y sonorizar; y, para terminar, crear tu cortometraje.</p><p><a class="back" href="#/bloques">Ver los 7 bloques de saberes</a></p><p><a class="back" href="#/interes">🌐 Páginas de interés: filmotecas, concursos y recursos</a></p><p><a class="back" href="#/cine">🎬 Cortos y películas para ver, por temática</a></p><p class="pie">Marco normativo: LOE modificada por la LOMLOE, Real Decreto 243/2022 y Decreto 108/2022 del Consell (Currículo de Bachillerato de la Comunitat Valenciana), modificado por el Decreto 103/2026.</p>';
  document.title="Imagen y Sonido · Bachillerato";
 }
 const quita=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
@@ -671,7 +673,7 @@ function intro(c){
  let x="";
  if(c.objetivos)x+=`<div class="box ej"><b>Qué vas a aprender.</b><ul>${c.objetivos.map(o=>`<li>${o}</li>`).join("")}</ul></div>`;
  const it=[];{const R=(c.rico||[]).filter(b=>b[0]==="parte"||b[0]==="h");R.forEach((b,i)=>{if(b[0]==="parte"){let n=0;for(let k=i+1;k<R.length&&R[k][0]==="h";k++)n++;it.push([sl(b[1]),b[1],0,n>=3])}else{const q=it.length?it[it.length-1]:null;let j=it.length-1;while(j>=0&&it[j][2])j--;if(j>=0&&it[j][3])it.push([sl(b[1]),b[1],1])}})}
- if(window.RUCUR)it.push(["ruleta","Dados locos"]);it.push(["actividades","Actividades"]);(c.rico||[]).filter(b=>b[0]==="act").sort((x,y)=>x[1].localeCompare(y[1],"es",{numeric:true})).forEach(b=>it.push(["act-"+quita(b[1]).replace(/ /g,"-"),b[1].replace(/^Actividad /,""),1]));
+ if(window.RUCUR)it.push(["ruleta","Dados locos"]);if(profeOn()&&c.profe)it.push(["profe","👩‍🏫 Actividades de aula (profesorado)"]);it.push(["actividades","Actividades"]);(c.rico||[]).filter(b=>b[0]==="act").sort((x,y)=>x[1].localeCompare(y[1],"es",{numeric:true})).forEach(b=>it.push(["act-"+quita(b[1]).replace(/ /g,"-"),b[1].replace(/^Actividad /,""),1]));
  if(c.clase)it.push(["clase","Para trabajar con toda la clase"]);
  if(c.quiz)it.push(["autoeval","Autoevaluación"]);
  if(c.mapa)it.push(["mapa","Mapa conceptual"]);
@@ -737,7 +739,7 @@ function contenido(n){
    +`<p>${z.kahoot?`<a class="btn" href="${z.kahoot}" target="_blank" rel="noopener">Abrir Kahoot de la unidad</a> `:""}${z.live?`<a class="btn" href="${z.live}" target="_blank" rel="noopener">Abrir ficha de Liveworksheets</a> `:""}${z.liveq?`<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent("site:liveworksheets.com "+z.liveq)}" target="_blank" rel="noopener">Buscar más fichas de Liveworksheets</a> `:""}${c.quiz?`<button class="btn" data-kahoot="${n}">Copiar las preguntas para Kahoot</button> <span class="pie"></span>`:""}</p>`;
  }
  const I=intro(c);
- return {toc:I.toc,html:I.obj+cuerpo+`${RULETAS[n]?ruletaHTML(n):""}<h3 id="actividades">Actividades</h3>`+((c.rico||[]).filter(b=>b[0]==="act").length?`<h4>Actividades numeradas, con rúbrica</h4>`+[...c.rico.filter(b=>b[0]==="act")].sort((x,y)=>x[1].localeCompare(y[1],"es",{numeric:true})).map(bl).join("")+`<h4>Otras actividades</h4>`:"")+`<ol>${c.actividades.map(x=>`<li>${x}</li>`).join("")}</ol>`+k
+ return {toc:I.toc,html:I.obj+cuerpo+`${RULETAS[n]?ruletaHTML(n):""}${profeOn()&&c.profe?profeSec(c):""}<h3 id="actividades">Actividades</h3>`+((c.rico||[]).filter(b=>b[0]==="act").length?`<h4>Actividades numeradas, con rúbrica</h4>`+[...c.rico.filter(b=>b[0]==="act")].sort((x,y)=>x[1].localeCompare(y[1],"es",{numeric:true})).map(bl).join("")+`<h4>Otras actividades</h4>`:"")+`<ol>${c.actividades.map(x=>`<li>${x}</li>`).join("")}</ol>`+k
   +(c.quiz?`<h3 id="autoeval">Autoevaluación</h3>${quiz(c.quiz,n)}`:"")
   +(c.mapa?`<h3 id="mapa">Mapa conceptual</h3>`+bl(["mapa",c.mapa.n,c.mapa.l])+(c.mapa.img?bl(["fotos",[c.mapa.img]]):"")+(c.mapa.sol?bl(["solmapas",c.mapa.sol]):"")+(c.mapa.ext?`<p><a class="btn" href="${c.mapa.ext[0]}" target="_blank" rel="noopener">${c.mapa.ext[1]}</a></p>`:""):"")+(c.glosario?`<h3 id="glosario">Glosario</h3><dl class="glo">${[...c.glosario].sort((x,y)=>x[0].localeCompare(y[0],"es",{sensitivity:"base"})).map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>`:`<h3>Vocabulario clave</h3><p>${c.vocab.join(", ")}.</p>`)+videosSec(c)};
 }
@@ -883,6 +885,16 @@ function cine(){
  document.title="Cortos y películas · Imagen y Sonido";
  scrollTo(0,0);
 }
+function profeOn(){try{return localStorage.getItem("profe")==="1"}catch(e){return window.__profe===true}}
+function profeToggle(){
+ const on=!profeOn();
+ try{on?localStorage.setItem("profe","1"):localStorage.removeItem("profe")}catch(e){window.__profe=on}
+ const t=document.createElement("div");t.className="toast-p";t.textContent=on?"Modo profesorado activado":"Modo profesorado desactivado";document.body.appendChild(t);setTimeout(()=>t.remove(),2600);
+ location.hash="#/";
+}
+function profeSec(c){
+ return `<details class="prof" id="profe"><summary>👩‍🏫 Actividades de aula <small>(solo profesorado · escribe #/profe en la dirección para ocultarlo)</small></summary>${c.profe.map(([t,h])=>`<h4>${t}</h4>${h}`).join("")}</details>`;
+}
 function complementarias(){
  app.innerHTML=`<a class="back" href="#/">Volver a las unidades</a><div class="panel"><h2>Actividades complementarias</h2><p class="nota-i">Proyectos que no pertenecen a una sola unidad: salidas, películas y retos en los que aplicas lo aprendido.</p>${COMPLEMENTARIAS.map(a=>actividad(a[0],a[1])).join("").replace(/<details class="act"/g,'<details class="act" open')}</div>`;
  document.title="Actividades complementarias · Imagen y Sonido";
@@ -897,6 +909,7 @@ function ruta(){
  else if(h==="#/interes")interes();
  else if(h==="#/cine")cine();
  else if(h==="#/complementarias")complementarias();
+ else if(h==="#/profe")profeToggle();
  else inicio();
  if(!/#\/(unidad|bloque)\/\d+/.test(h)||true){scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),80)}
 }

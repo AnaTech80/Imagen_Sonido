@@ -1,4 +1,4 @@
-const V_CONT="86";
+const V_CONT="88";
 // Contenido de las unidades. Criterios: textos del currículo de Imagen y Sonido (Decreto 108/2022).
 // La asignación de criterios a cada unidad y los textos de contenido y actividades son propuesta pendiente de revisión.
 const CONTENIDO={
@@ -3742,4 +3742,100 @@ var COMPLEMENTARIAS=(function(){
  // glosario
  [["Planta de cámara","Dibujo del escenario visto desde arriba con la posición de cámaras, personajes y micrófonos."],["Preproducción","Primera fase de una producción: planificación del proyecto antes del rodaje."],["Postproducción","Última fase de una producción: montaje, sonido, color y entrega."]].forEach(g=>{if(!u.glosario.some(x=>x[0]===g[0]))u.glosario.push(g);});
  u.glosario.sort((a,b)=>a[0].localeCompare(b[0],"es"));
+})();
+
+/* v88: unidad 3 reorganizada (hilo conductor, sin repeticiones, regla de South Park en el temario) + bloque oculto de actividades de aula */
+(function(){
+ const u=CONTENIDO[3],r=u.rico;
+ if(r.some(b=>b[0]==="def"&&b[1]==="Regla de South Park (pero / por tanto)"))return;
+ const F=f=>r.findIndex(f),T=x=>String(x).replace(/<[^>]+>/g,'');
+ const s1=F(b=>b[0]==="parte"&&/^1\. De la idea/.test(b[1])),s3=F(b=>b[0]==="parte"&&/^3\. Tipos de guion/.test(b[1]));
+ if(s1<0||s3<0)return;
+ const seg=r.slice(s1,s3),G=f=>seg.find(f);
+ const parte1=seg[0],p1=seg[1],defGuion=seg[2];
+ const ol7=G(b=>b[0]==="ol"&&/^Idea\. El punto de partida/.test(T(b[1][0]))),fl7=G(b=>b[0]==="fl"&&b[1][0][0]==="De la idea al guion");
+ const clave5=G(b=>b[0]==="clave"&&/^La idea temática no es lo mismo/.test(T(b[1]))),defDoc=G(b=>b[0]==="def"&&b[1]==="Documentación"),buscar=G(b=>b[0]==="buscar");
+ const p12=G(b=>b[0]==="p"&&/^El argumento es el desarrollo de la idea/.test(T(b[1]))),clave13=G(b=>b[0]==="clave"&&/^La escena es un fragmento/.test(T(b[1])));
+ const p14=G(b=>b[0]==="p"&&/^No todas las producciones necesitan/.test(T(b[1])));
+ const parte2=G(b=>b[0]==="parte"&&/^2\. La estructura/.test(b[1])),p16=seg[seg.indexOf(parte2)+1],def17=G(b=>b[0]==="def"&&b[1]==="Estructura en tres actos"),actos=G(b=>b[0]==="actos"),tip19=G(b=>b[0]==="tip"&&/Las proporciones/.test(b[3]||""));
+ const hA=G(b=>b[0]==="h"&&/^A\. Personajes y conflicto/.test(b[1])),hB=G(b=>b[0]==="h"&&/^B\. Tiempo, espacio/.test(b[1])),hD=G(b=>b[0]==="h"&&/^D\. Los tres actos/.test(b[1])),hE=G(b=>b[0]==="h"&&/^E\. Punto de vista/.test(b[1]));
+ const iA=seg.indexOf(hA),iB=seg.indexOf(hB),iD=seg.indexOf(hD),iE=seg.indexOf(hE),iC=seg.findIndex(b=>b[0]==="h"&&/^C\. Del tema/.test(b[1]));
+ const personajes=seg.slice(iA+1,iB),tiempo=seg.slice(iB+1,iC),nota28=G(b=>b[0]==="nota"&&/cortometraje/.test(b[1])),tresActos=seg.slice(iD+1,iE),punto=seg.slice(iE+1);
+ if([ol7,fl7,clave5,defDoc,p12,clave13,p14,def17,hA,hB,hD,hE].some(x=>!x)||iC<0)return;
+ const tiempoUl=tiempo.map(b=>b[0]==="ul"?["ul",b[1].filter(x=>!/^Punto de vista:/.test(T(x)))]:b);
+ const celda="";
+ const S=(t)=>["p","➡️ <b>Y ahora…</b> "+t];
+ const ejemplo=["tabla",["Fase","Qué es","Ejemplo: «el reloj de la mentira»"],[
+  ["1. Idea","La chispa inicial: una imagen, una situación o una pregunta","Un reloj que se para cada vez que alguien miente"],
+  ["2. Tema","De qué trata la historia en el fondo","La honestidad"],
+  ["3. Premisa (log line)","Una o dos frases con protagonista, objetivo y obstáculo; sirve para «vender» la historia","«Una alumna descubre un reloj que se para cuando alguien miente y debe decidir si usarlo para averiguar quién ha filtrado un secreto»"],
+  ["4. Argumento (estructura)","Qué ocurre y por qué, en tres actos con sus puntos de giro","Acto 1: encuentra el reloj. Acto 2: lo usa y descubre más mentiras de las que quería saber. Acto 3: decide afrontar la verdad sin el reloj"],
+  ["5. Sinopsis","La historia completa, con su final, en unas líneas. En un corto, hasta media página (unas 400 palabras)","Un párrafo con los tres actos, los personajes principales y el desenlace"],
+  ["6. Tratamiento","La sinopsis ampliada con bloques de acción y rasgos de los personajes. En un corto, de 1 a 4 folios","Narración detallada, en presente, de cada bloque de acción"],
+  ["7. Escaleta","Lista de escenas en orden, cada una en una frase, con lugar y momento del día","1. INT. AULA – DÍA: la alumna encuentra el reloj…"]]];
+ const tEj=["tabla",["Conector","Qué indica","Ejemplo"],[
+  ["«Y entonces…»","No hay relación entre los hechos: la historia se detiene","Ana se mira en el espejo. Y entonces llega el taxi. Y entonces Ana sonríe viendo a las parejas por la calle."],
+  ["«Por tanto…»","El hecho siguiente es consecuencia directa del anterior","El taxi no llega, <b>por tanto</b> Ana pide a su compañera que le preste el coche."],
+  ["«Pero…»","Aparece un obstáculo o una contradicción que cambia el rumbo","La amiga le advierte: <b>pero</b> el coche no está bien últimamente."]]];
+ const cad=["tabla",["Conector","Qué pasa (ejemplo: la cita de Ana)"],[
+  ["Inicio","Ana se mira en el espejo: a pesar de los nervios está satisfecha con su vestido negro. No le quita la etiqueta, la esconde como puede. Mira la hora en el móvil."],
+  ["<b>PERO</b>","El taxi que había pedido aún no ha llegado."],["<b>POR TANTO</b>","Pide a su compañera de piso que le preste el coche."],
+  ["<b>PERO</b>","La amiga advierte: el coche no está bien últimamente."],["<b>POR TANTO</b>","Le cuesta arrancar, pero consigue ponerse en camino hacia la cita. Para ahorrar tiempo, cruza un polígono industrial."],
+  ["<b>PERO</b>","El coche la deja tirada en medio de la nada, en una calle solitaria."],["<b>POR TANTO</b>","Un conductor se para y la confunde con otra persona. Ana tiene una idea: le dice que su piso está cerca. Cuando el coche se detiene en un semáforo en rojo, baja y huye."],
+  ["<b>POR TANTO</b>","Corre con el vestido ajustado y con tacones, cae al suelo y se rompe el vestido."],["<b>POR TANTO</b>","No podrá cambiarse, pero ya lo arreglará más tarde. No muy lejos ve una parada de taxis…"]]];
+ const nuevo=[
+  parte1,p1,defGuion,
+  ["p","Esta unidad sigue el camino real de un guion: primero nace la idea (apartado 1), después se construye la historia (2), se escribe en los documentos adecuados (3), se piensa lo que se ve y se oye (4), se convierte en obra con un equipo (5) y, por último, tienes una guía para escribir el tuyo (6)."],
+  ["fl",[["Recorrido de la unidad","De la idea a la obra",[["1. De la idea al guion","Fases y argumento"],["2. La estructura narrativa","Personajes, tres actos y conflicto"],["3. Tipos de guion","Literario, técnico y storyboard"],["4. Imagen y sonido","Qué se ve y qué se oye"],["5. El equipo humano","Quién lo hace realidad"],["6. Tu guion paso a paso","Guía para escribir el tuyo"]]]],"Sigue este orden: de la idea al guion y del guion a la obra."],
+  ["h","A. Las fases para crear un guion"],
+  ["p","Un guion no se escribe de golpe: se construye por capas, y cada fase parte de la anterior. Son siete, en este orden:"],
+  ol7,fl7,
+  S("las cuatro primeras fases (idea, documentación, argumento y sinopsis) dan forma a la historia antes de escribir una sola escena. Las vemos con un mismo ejemplo para que se aprecie cómo se va concretando."),
+  ["h","B. De la idea a la sinopsis: un ejemplo paso a paso"],
+  ejemplo,
+  nota28,clave5,defDoc,buscar,
+  ["h","C. Argumento, escena y secuencia"],
+  ["p","El argumento es el desarrollo de la idea hasta narrar una historia completa. Se cuenta en presente e incluye los acontecimientos esenciales y los personajes principales. La idea puede ser original o adaptada (de un libro, una película, etc.); si es adaptada, está sujeta a la propiedad intelectual y a los derechos de autor."],
+  clave13,
+  S("ya sabes cómo pasa una idea a convertirse en una historia ordenada. En el apartado 2 vemos cómo se estructura esa historia para que el espectador sienta curiosidad, tensión y satisfacción."),
+  parte2,
+  ["p",p16[1]+" En este apartado verás primero los ingredientes (personajes y conflicto, tiempo y espacio), después la estructura (los tres actos, la trama y el arco de transformación) y, por último, una técnica para encadenar las escenas: la regla de South Park."],
+  def17,actos,tip19,
+  ["h","A. Personajes y conflicto"],...personajes,
+  ["h","B. Tiempo y espacio"],...tiempoUl,
+  ["h","C. Los tres actos"],...tresActos,
+  ["h","D. Punto de vista, trama, subtrama y arco de transformación"],...punto,
+  ["h","E. Cómo encadenar las escenas: la regla de South Park"],
+  ["p","Una historia no es una lista de cosas que pasan, sino una cadena en la que cada escena empuja a la siguiente. Los creadores de la serie «South Park», Trey Parker y Matt Stone, lo resumen así: entre dos escenas nunca debería ir «y entonces…»; debería ir «<b>pero</b>» o «<b>por tanto</b>»."],
+  ["def","Regla de South Park (pero / por tanto)","Técnica para encadenar los hechos de una historia con relaciones de causa y efecto. «Por tanto» marca una consecuencia directa de lo anterior; «pero» marca un obstáculo o una contradicción que cambia el rumbo. Si entre dos escenas solo puedes poner «y entonces», la historia se detiene."],
+  tEj,
+  ["p","<b>Ejemplo resuelto.</b> Esta secuencia empieza como una escena correcta pero plana: Ana se mira en el espejo, llega el taxi y sonríe en el camino a la cita. Al aplicar la regla, cada hecho se convierte en consecuencia u obstáculo del anterior:"],
+  cad,
+  ["tip","💡","Tip","Escribe cada escena de tu sinopsis en una línea y pon entre ellas la palabra PERO o POR TANTO. Si solo te sale «y luego», esa escena aún no empuja la historia: cámbiala de sitio, añádele un obstáculo o elimínala. Alterna consecuencias y obstáculos para que la historia avance y se complique."],
+  S("con la historia estructurada y encadenada, toca escribirla. El apartado 3 explica los documentos en los que se escribe un guion y qué función tiene cada uno. Lo practicarás en las actividades A3.6 y A3.7.")
+ ];
+ r.splice(s1,s3-s1,...nuevo);
+ // apartado 3: tipos de producción al inicio
+ let i=F(b=>b[0]==="parte"&&/^3\. Tipos de guion/.test(b[1]));
+ if(i>=0){const j=i+1;r.splice(j+1,0,["p","Además, no todas las producciones necesitan un guion igual de cerrado: la ficción exige un guion completo; el documental, uno parcial; y los programas de actualidad o con sucesos al azar usan una <b>escaleta</b>, un esquema numerado de secuencias con su duración estimada."]);}
+ // apartado 5: primero fases, luego documentos
+ const hDoc=F(b=>b[0]==="h"&&/^A\. Documentos de producción/.test(b[1])),hFas=F(b=>b[0]==="h"&&/^B\. Las tres fases de una producción/.test(b[1])),p6=F(b=>b[0]==="parte"&&/^6\. Cómo escribir/.test(b[1]));
+ if(hDoc>=0&&hFas>hDoc&&p6>hFas){
+  const docs=r.slice(hDoc+1,hFas),fas=r.slice(hFas+1,p6);
+  r.splice(hDoc,p6-hDoc,["h","A. Las tres fases de una producción"],...fas,["h","B. Documentos de producción"],["p","En la preproducción se preparan documentos que organizan el trabajo del equipo. Estos son los principales:"],...docs);
+ }
+ i=F(b=>b[0]==="parte"&&/^6\. Cómo escribir/.test(b[1]));
+ if(i>=0)r.splice(i+1,0,["p","Ya conoces todas las piezas: la idea y sus fases, la estructura en tres actos, la regla de South Park, los tipos de guion, el sonido y el equipo. Esta guía las pone en orden para que escribas tu propio guion; después lo practicarás en las actividades A3.6 y A3.7."]);
+ // A3.7 remite a la teoría
+ const a7=r.find(b=>b[0]==="act"&&/A3\.7/.test(b[1]));
+ if(a7){const e=a7[2].explora,k=e.indexOf("<h5>Parte 2");
+  if(k>0)a7[2].explora=e.slice(0,k)+"<h5>Parte 2. Regla de South Park («pero… por tanto»)</h5><p>Repasa la regla en el apartado <b>2.E</b> de esta unidad y aplícala a tu idea: entre un hecho y el siguiente, sustituye el «y entonces» por un <b>PERO</b> (obstáculo) o por un <b>POR TANTO</b> (consecuencia) para crear nudos, conflictos, peripecias y catástrofes. Fíjate en el ejemplo resuelto de la cita de Ana y haz lo mismo con tu historia.</p>";}
+ // glosario y resumen
+ [["Regla de South Park","Técnica que enlaza las escenas con «pero» (obstáculo) o «por tanto» (consecuencia) en lugar de «y entonces»."],["Premisa (log line)","Una o dos frases con protagonista, objetivo y obstáculo que resumen la historia."]].forEach(g=>{if(!u.glosario.some(x=>x[0]===g[0]))u.glosario.push(g);});
+ u.glosario.sort((a,b)=>a[0].localeCompare(b[0],"es"));
+ const sec=u.secciones.find(x=>x[0]==="Estructura narrativa");if(sec&&typeof sec[1]==="string"&&!/South Park/.test(sec[1]))sec[1]+=" Para encadenar las escenas se usa la regla de South Park: «pero» y «por tanto» en lugar de «y entonces».";
+ // bloque oculto de actividades de aula (solo profesorado)
+ u.profe=[
+  ["Sesión de arranque (55 min, para una clase cansada)","<p>Cambio de ritmo cada 8-12 minutos, equipos y casi nada de apuntes. Cada actividad se conecta con un apartado de la unidad.</p><ol><li><b>Cadena de la historia (8 min, de pie en círculo).</b> Cada persona añade una frase a una historia inventada. Primera ronda con «y entonces…» (sale una historia plana); segunda ronda con «pero…» y «por tanto…». Prepara el apartado <b>2.E</b> y la A3.7. No necesita material.</li><li><b>Claqueta sorpresa (12 min).</b> Proyecta el recuadro «¡Claqueta sorpresa!» de la portada: da tema, género y restricción. Equipos de 3 inventan en 3 minutos una premisa (personaje, objetivo y obstáculo), la cuentan en 30 segundos y la clase vota con el pulgar. Practica el apartado <b>1.B</b>.</li><li><b>Escena muda (10 min).</b> Proyecta 30-40 s de un corto sin sonido (de «Cortos y películas», probado antes desde el centro). Cada persona escribe solo lo que se ve y se oye, sin pensamientos. Comparan dos versiones. Apartado <b>3.A</b>.</li><li><b>Ordena la escaleta (8 min, carrera).</b> Tarjetas con 8-10 escenas de un cuento o película conocida, mezcladas. Cada equipo las ordena y marca detonante, puntos de giro y clímax. Apartado <b>2.C</b>.</li><li><b>Mini storyboard con el móvil (12 min).</b> Equipos de 3-4 hacen 6 fotos que cuenten una historia por el aula o el pasillo, con escalas y ángulos distintos. Sin caras sin permiso y borrando las fotos al terminar. Ensayo de la A3.6.</li><li><b>Cierre (5 min).</b> Cada persona escribe en un papel o en AULES una premisa de una frase para su cortometraje (entrada de la A3.7), o se hace un Kahoot de 5 preguntas.</li></ol><p><b>Si vas justa de tiempo:</b> con los pasos 1, 2 y 5 hay una buena sesión, y casi no necesitan preparación.</p>"],
+  ["Otras actividades breves para después","<ul><li><b>Planta de cámara con sillas (10 min, apartado 3.C).</b> Una escena de dos personajes en un rincón del aula. Se coloca la cámara en tres sitios con sillas y se discute en qué lado del eje queda cada una.</li><li><b>Diálogo obvio, diálogo mejorado (10 min, apartado 3.H).</b> Les das un diálogo que repite lo que se ve y reescriben cada frase para que añada información o emoción.</li><li><b>Alterna «pero / por tanto» en una película conocida (10 min, apartado 2.E).</b> Resumen en voz alta de una película que todos conozcan, enlazando los hechos con esas dos palabras.</li><li><b>Detective de la estructura (15 min, apartado 2.C).</b> Se ve un corto breve y los equipos señalan dónde están el detonante, los puntos de giro y el clímax.</li><li><b>Audiodescripción a ciegas (10 min, apartado 3.E).</b> Una persona describe un fragmento a otra de espaldas, solo con lo visual esencial.</li><li><b>Reparto de equipo (10 min, apartado 5).</b> Cada equipo se reparte los departamentos (dirección, guion, cámara, sonido, producción) para el mini storyboard o el vídeo de la unidad 4.</li></ul>"]];
 })();
