@@ -167,7 +167,7 @@ main h2{margin:.2rem 0 .6rem;font-size:1.7rem;line-height:1.15}
 <button id="arriba" aria-label="Subir al inicio" title="Subir al inicio">↑</button>
 <script src="unidades.js"></script>
 <script>
-const V_INDEX="89";
+const V_INDEX="90";
 // Fuente de los bloques: currículo de Imagen y Sonido (GVA), Decreto 108/2022. Pendiente de revisión.
 const BLOQUES=[
  {t:"Imagen",g:[
@@ -203,7 +203,7 @@ function inicio(){
  document.title="Imagen y Sonido · Bachillerato";
 }
 const quita=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
-const dk=l=>l.map(x=>`<li>${x.replace(/^([^:]{2,70}):/,'<b class="t">$1:</b>')}</li>`).join("");
+const dk=l=>l.map(x=>`<li>${/^<a /.test(x)?x:x.replace(/^([^:<]{2,70}):/,'<b class="t">$1:</b>')}</li>`).join("");
 const NORMA=["Ley Orgánica 2/2006, de 3 de mayo, de Educación (LOE), modificada por la Ley Orgánica 3/2020, de 29 de diciembre (LOMLOE).","Real Decreto 243/2022, de 5 de abril, por el que se establecen la ordenación y las enseñanzas mínimas del Bachillerato.","Decreto 108/2022, de 5 de agosto, del Consell, por el que se establecen la ordenación y el currículo de Bachillerato en la Comunitat Valenciana, modificado por el Decreto 103/2026, de 26 de junio."];
 const PLANO_FOTO="";const PLANO_ORIGEN="50% 30%";const ESC=[1,1.5,2.2,3,4.2,6,10,16];
 const ANG=[["Normal",80,150,0,"Cámara a la altura de los ojos. Es neutra: no juzga al personaje."],["Picado",90,60,0,"Cámara por encima, mirando hacia abajo. El personaje parece pequeño, débil o atrapado."],["Contrapicado",90,255,0,"Cámara por debajo, mirando hacia arriba. El personaje parece grande, poderoso o amenazante."],["Cenital",300,28,0,"Cámara justo encima, en vertical. Da sensación de distancia y de observación."],["Nadir",300,308,0,"Cámara justo debajo, en vertical hacia arriba. Es poco habitual y muy forzado."],["Plano holandés",80,150,-20,"Cámara inclinada sobre su eje: el horizonte queda torcido. Transmite tensión o desorden."]];
