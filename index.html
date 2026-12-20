@@ -114,6 +114,7 @@ main h2{margin:.2rem 0 .6rem;font-size:1.7rem;line-height:1.15}
 .panel p b,.panel li b:not(.t),.panel td b,.panel .box b:not(:first-child),.panel .def>b~b{font-weight:600;color:inherit}.panel b.t{font-weight:700}.fa24{margin:.8rem auto;max-width:280px;text-align:center}.fa24 figcaption{text-align:center}.box.tip{border:0;border-left:5px solid #f5a623;background:color-mix(in srgb,#f5a623 13%,var(--card));border-radius:10px;padding:.7rem .95rem;box-shadow:0 1px 3px rgba(0,0,0,.08)}.box.tip::before{content:none!important}.tip .tipl{display:inline-block;background:#f5a623;color:#3a2500;padding:.05rem .6rem;border-radius:999px;font-size:.85rem;font-weight:800;margin-right:.45rem;background-image:none}.fa24 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}.fa24 figcaption{font-size:.8rem;color:var(--mute,#666);margin-top:.2rem}
 .ver{display:inline-block;margin-left:.6rem;font-size:.78rem;opacity:.85}.ver.mal{background:#fff3cd;color:#7a4300;padding:.1rem .5rem;border-radius:6px;opacity:1;font-weight:700}
 .layout{display:block}
+.toc li.gact{margin:.5rem 0;padding:.25rem .4rem;border-left:4px solid #e08a00;border-radius:6px;background:rgba(245,166,35,.2)}.toc li.gact>.tg button[data-go]{font-weight:700}.toc li.gact>.tg button[data-go]::before{content:"🎯 "}
 .side .toc{margin:0 0 1rem}
 .final .parte,.sa{border-color:var(--clap)}
 .comp a{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#E0185F,#7B2FD6);box-shadow:0 4px 14px rgba(123,47,214,.35);border:2px solid #FFD54A;transition:transform .15s}.comp a:hover,.comp a:focus-visible{transform:translateY(-2px)}.comp .ic{font-size:2.2rem;line-height:1}.comp .tx{flex:1;display:block}.comp .tx b{display:block;font-size:1.15rem}.comp small{display:block;opacity:.95;font-size:.88rem;line-height:1.35;margin-top:.15rem}.comp .go{font-size:1.6rem;font-weight:700}
@@ -153,7 +154,7 @@ main h2{margin:.2rem 0 .6rem;font-size:1.7rem;line-height:1.15}
 .gn{font:15px/1.5 ui-monospace,"Courier New",monospace;background:#fffef7;color:#1b1b1b;border:1px solid #d9d4bf;border-radius:6px;padding:1rem 1.2rem;margin:1rem 0;max-width:640px}
 @media(prefers-color-scheme:dark){.gn{background:#1d1f22;color:#e8e6df;border-color:#3a3d42}}
 .gn .esc{font-weight:800;color:var(--acc);margin-top:.8rem;text-transform:uppercase}.gn .per{margin:.6rem 0 0 30%;font-weight:700}.gn .par{margin-left:24%;font-style:italic;color:var(--mute)}.gn .dia{margin:0 12% 0 18%}.gn .acc{margin:.5rem 0}
-.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem;margin:1rem 0}.sb figure{margin:0;border:2px solid var(--ink);border-radius:4px;background:var(--card)}.sb svg{display:block;width:100%}.sb figcaption{padding:.4rem .6rem;font-size:.85rem;border-top:2px solid var(--ink)}
+.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem;margin:1rem 0}.sb figure{margin:0;border:2px solid var(--ink);border-radius:4px;background:var(--card)}.sb svg{display:block;width:100%}.sb figcaption{padding:.4rem .6rem;font-size:.85rem;border-top:2px solid var(--ink);line-height:1.45}.sb svg{background:#fbfaf5}
 .rul .btns button.btn{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
 </head>
@@ -167,7 +168,7 @@ main h2{margin:.2rem 0 .6rem;font-size:1.7rem;line-height:1.15}
 <button id="arriba" aria-label="Subir al inicio" title="Subir al inicio">↑</button>
 <script src="unidades.js"></script>
 <script>
-const V_INDEX="90";
+const V_INDEX="95";
 // Fuente de los bloques: currículo de Imagen y Sonido (GVA), Decreto 108/2022. Pendiente de revisión.
 const BLOQUES=[
  {t:"Imagen",g:[
@@ -267,7 +268,7 @@ function soportes(){
  return `<div class="sop">${S.map(([n,d,o,svg],i)=>`<figure><div class="sopw"><svg viewBox="0 0 120 120" role="img" aria-label="Dibujo de ${n.toLowerCase()}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${svg}</svg><img src="img/sop-${K[i]}.jpg" alt="Foto de ejemplo: ${n}" loading="lazy" onerror="this.remove()"></div><figcaption><b>${n}</b><span>${d}</span><em>${o}</em><a href="https://www.pexels.com/es-es/buscar/${encodeURIComponent(Q[i])}/" target="_blank" rel="noopener">Buscar fotos</a></figcaption></figure>`).join("")}</div>`;
 }
 // Clave para mostrar las soluciones ocultas (cámbiala aquí cuando quieras)
-const SOL_CLAVE="profe";
+const SOL_CLAVE="AnaTeach";
 // Cambia false por true para dejar las soluciones visibles para todo el alumnado (sin clave)
 const SOL_VISIBLE=false;
 function bl(b){
@@ -309,6 +310,7 @@ function bl(b){
  if(t==="actos")return actos();
  if(SIM[t])return SIM[t](a,c,d);
  if(t==="guion")return `<div class="gn">${a.map(([k,x])=>`<div class="${k}">${x}</div>`).join("")}</div>`;
+ if(t==="sbdib")return sbDib(a);
  if(t==="story")return `<div class="sb">${a.map(([n,pl,an,mv,so],i)=>{const [x,y,w,h]=encRect(n);return `<figure><svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Viñeta ${i+1}">${escena()}</svg><figcaption><b>Viñeta ${i+1}.</b> Plano: ${pl}. Angulación: ${an}. Movimiento: ${mv}. Sonido: ${so}.</figcaption></figure>`}).join("")}</div><p class="pie">Storyboard de ejemplo: cada viñeta es un plano del guion técnico. Elaboración propia.</p>`;
  if(t==="act")return actividad(a,c);
  if(t==="movdib")return movDib();if(t==="regdib")return regDib();if(t==="transdib")return transDib();if(t==="actteo")return `<details class="actt" open><summary>Ocultar o mostrar la actividad</summary>${a.map(bl).join("")}</details>`;if(t==="adivina"){const G=[...new Set(a.map(x=>x[0]))].sort((x,y)=>x.localeCompare(y,"es"));
@@ -443,6 +445,37 @@ function conoDiag(){
  return `<div class="fig"><svg viewBox="0 0 780 350" role="img" aria-label="Cono de visión según el objetivo" style="max-width:100%"><rect width="780" height="350" fill="var(--card)"/>${h}${camI(ox-20,oy,ox+40,oy,"var(--ink)")}<text x="20" y="340" font-size="13" fill="var(--mute)">Cuanto menor es el ángulo, menos escena cabe y más grande se ve el sujeto.</text></svg><p class="pie">El ángulo de visión depende de la distancia focal del objetivo (valores aproximados, en fotograma completo y medidos en la diagonal). Elaboración propia.</p></div>`;
 }
 
+function sbDib(k){
+ const P="#fbfaf5",L="#222";
+ const per=(x,y,z=1,dir=1)=>`<g stroke="${L}" stroke-width="${2.6*z}" fill="none" stroke-linecap="round"><circle cx="${x}" cy="${y-42*z}" r="${7*z}" fill="${P}"/><path d="M${x} ${y-35*z}V${y-15*z}M${x} ${y-15*z}L${x-7*z*dir} ${y}M${x} ${y-15*z}L${x+8*z*dir} ${y}M${x} ${y-28*z}L${x+9*z*dir} ${y-20*z}M${x} ${y-28*z}L${x-8*z*dir} ${y-18*z}"/></g>`;
+ const door=(x,y,w,h,open)=>open?`<polygon points="${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}" fill="#3a2d22"/><polygon points="${x},${y} ${x+w*.45},${y+6} ${x+w*.45},${y+h-4} ${x},${y+h}" fill="#b98b5e" stroke="${L}" stroke-width="2"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#b98b5e" stroke="${L}" stroke-width="2"/><rect x="${x+w*.15}" y="${y+h*.12}" width="${w*.7}" height="${h*.3}" fill="none" stroke="${L}"/><circle cx="${x+w*.8}" cy="${y+h*.58}" r="2.6" fill="${L}"/>`;
+ const mk=`<defs><marker id="sbf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${L}"/></marker><marker id="sbg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e08a00"/></marker></defs>`;
+ const fr=(inner,w=240,h=135,lab="")=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${mk}<rect width="${w}" height="${h}" fill="${P}" stroke="${L}" stroke-width="3"/>${inner}</svg>`;
+ const fin=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${L}" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#sbf)"/>`;
+ const gru=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e08a00" stroke-width="7" stroke-linecap="round" marker-end="url(#sbg)"/>`;
+ const cap=(e,id,p,pl,ac,au,ob)=>`<figcaption><b>ESC</b> ${e} · <b>IDENT</b> ${id}<br><b>P</b> ${p} · <b>PLANO</b> ${pl}<br><b>ACCIÓN</b> ${ac}<br><b>AUDIO</b> ${au}<br><b>OBS.</b> ${ob}</figcaption>`;
+ if(k==="secuencia"){
+  const floor=`<rect y="100" width="240" height="35" fill="#e4dfd2"/><line x1="0" y1="100" x2="240" y2="100" stroke="${L}" stroke-width="1.5"/>`;
+  const v1=fr(floor+door(185,40,36,60)+per(40,112,1,1)+fin(62,78,170,78),240,135,"Viñeta 1")
+  const v2=fr(floor+door(70,18,100,92,true)+per(150,126,1.9,-1)+`<g>${gru(14,18,50,48)}${gru(226,18,190,48)}</g>`,240,135,"Viñeta 2");
+  const v3=fr(`<rect width="240" height="135" fill="#111"/><rect x="85" y="25" width="70" height="95" fill="#3a2d22" stroke="#fbfaf5" stroke-width="2"/><text x="120" y="75" font-size="11" fill="#fbfaf5" text-anchor="middle">puerta cerrada</text>`,240,135,"Viñeta 3");
+  return `<div class="sb">`+
+  `<figure>${v1}${cap(1,"INT. PASILLO · NOCHE","1.1","general · normal · fijo","Marta camina hacia la puerta del fondo.","Pasos sobre suelo de madera.","Corte directo · 4 s")}</figure>`+
+  `<figure>${v2}${cap(1,"INT. PASILLO · NOCHE","1.2","plano medio · normal · dolly in lento","Marta saca la llave y abre la puerta.","Llave en la cerradura. MARTA: «¿Hay alguien?»","Fundido a negro · 3 s")}</figure>`+
+  `<figure>${v3}${cap(1,"INT. PASILLO · NOCHE","1.3","plano detalle · normal · fijo","La puerta se cierra sola. Silencio.","Golpe seco de la puerta y silencio.","Corte a la escena 2 · 2 s")}</figure></div><p class="pie">Viñetas de ejemplo con su pie. En la viñeta 1, la flecha fina discontinua es el movimiento de Marta; en la 2, las flechas gruesas naranjas indican el dolly in. Dibujo original, hecho para esta unidad.</p>`}
+ const base=(x=120,y=95)=>`<rect y="95" width="240" height="40" fill="#e4dfd2"/><line x1="0" y1="95" x2="240" y2="95" stroke="${L}"/>`+per(x,y+18,1.2);
+ const item=(svg,t,d)=>`<figure>${svg}<figcaption><b>${t}</b><br>${d}</figcaption></figure>`;
+ const sp="<rect width='1' height='1' fill='none'/>";
+ const enc=`<svg viewBox="0 0 240 135" role="img" aria-label="Encadenado">${mk}<rect x="8" y="30" width="90" height="70" fill="${P}" stroke="${L}" stroke-width="2.5"/><rect x="142" y="30" width="90" height="70" fill="${P}" stroke="${L}" stroke-width="2.5"/><path d="M104 50C118 50 124 80 138 80M104 80C118 80 124 50 138 50" fill="none" stroke="#e08a00" stroke-width="4" stroke-linecap="round"/><circle cx="53" cy="65" r="12" fill="${L}"/><rect x="170" y="52" width="34" height="34" fill="${L}"/></svg>`;
+ return `<div class="sb">`+
+  item(fr(base()+gru(25,118,215,118),240,135,"Panorámica"),"Panorámica o travelling lateral","Flecha gruesa horizontal hacia donde se mueve la cámara.")+
+  item(fr(base()+gru(222,112,222,30),240,135,"Tilt"),"Tilt (vertical)","Flecha gruesa vertical: arriba o abajo.")+
+  item(fr(base()+gru(14,120,70,85),240,135,"Dolly in"),"Dolly in","Flecha diagonal hacia el centro: la cámara se acerca. Si se aleja, la flecha apunta hacia fuera.")+
+  item(fr(base()+gru(10,10,40,35)+gru(230,10,200,35)+gru(10,125,40,100)+gru(230,125,200,100),240,135,"Zoom in"),"Zoom in","Cuatro flechas hacia dentro: la cámara no se mueve, la imagen se acerca. Hacia fuera, zoom out.")+
+  item(enc,"Encadenado","Dos curvas cruzadas en X entre las dos viñetas: una imagen se funde con la otra.")+
+  item(fr(base(60)+fin(82,70,190,70),240,135,"Movimiento del personaje"),"Movimiento del personaje","Flecha fina discontinua dentro del dibujo: se mueve algo de la escena, la cámara no.")+
+  `</div><p class="pie">Las flechas del storyboard. Gruesas y naranjas: cámara. Finas y discontinuas: lo que se mueve en la escena. Dibujo original.</p>`;
+}
 function escena(){
  return `<rect width="800" height="300" fill="#bfe0f5"/><circle cx="690" cy="70" r="32" fill="#ffe27a"/><path d="M0 300 Q150 230 300 290 T600 280 T800 290 V300Z" fill="#a9d18e"/><rect y="300" width="800" height="150" fill="#8fbf7a"/><rect x="70" y="200" width="160" height="110" fill="#d9a066"/><polygon points="58,202 150,135 242,202" fill="#b5513a"/><rect x="132" y="250" width="32" height="60" fill="#7a4a2b"/><rect x="85" y="225" width="30" height="28" fill="#bfe0f5"/><rect x="190" y="225" width="30" height="28" fill="#bfe0f5"/><rect x="654" y="240" width="22" height="75" fill="#7a4a2b"/><circle cx="665" cy="215" r="55" fill="#4f9a50"/><rect x="376" y="284" width="22" height="100" rx="6" fill="#34495e"/><rect x="402" y="284" width="22" height="100" rx="6" fill="#34495e"/><rect x="370" y="380" width="30" height="10" rx="4" fill="#222"/><rect x="400" y="380" width="30" height="10" rx="4" fill="#222"/><rect x="372" y="194" width="56" height="94" rx="14" fill="#c0392b"/><rect x="354" y="198" width="18" height="80" rx="8" fill="#c0392b"/><rect x="428" y="198" width="18" height="80" rx="8" fill="#c0392b"/><circle cx="363" cy="282" r="9" fill="#e0b08c"/><circle cx="437" cy="282" r="9" fill="#e0b08c"/><circle cx="400" cy="170" r="24" fill="#e0b08c"/><path d="M376 166 Q400 134 424 166 Q400 150 376 166Z" fill="#5a3a22"/><circle cx="391" cy="170" r="2.6" fill="#222"/><circle cx="409" cy="170" r="2.6" fill="#222"/><path d="M391 181 Q400 188 409 181" fill="none" stroke="#222" stroke-width="2"/>`;
 }
@@ -668,7 +701,7 @@ new MutationObserver(()=>{document.querySelectorAll("[data-vg]:not([data-i])").f
 function tocLista(it){
  const G=[];it.forEach(x=>{if(x[2]&&G.length)G[G.length-1].s.push(x);else G.push({m:x,s:[]})});
  const hay=G.some(g=>g.s.length);
- return (hay?`<div class="tocb"><button data-tall="1">Expandir todo</button><button data-tall="0">Contraer todo</button></div>`:"")+`<ol>${G.map(g=>`<li class="g"><span class="tg">${g.s.length?`<button class="tgl" data-tgl="1" aria-expanded="false" aria-label="Mostrar u ocultar los subapartados de ${g.m[1].replace(/"/g,"")}">▸</button>`:`<span class="tgs"></span>`}<button data-go="${g.m[0]}">${g.m[1]}</button></span>${g.s.length?`<ul class="subs" hidden>${g.s.map(s=>`<li class="sub"><button data-go="${s[0]}">${s[1]}</button></li>`).join("")}</ul>`:""}</li>`).join("")}</ol>`;
+ return (hay?`<div class="tocb"><button data-tall="1">Expandir todo</button><button data-tall="0">Contraer todo</button></div>`:"")+`<ol>${G.map(g=>`<li class="g${g.m[0]==="actividades"?" gact":""}"><span class="tg">${g.s.length?`<button class="tgl" data-tgl="1" aria-expanded="false" aria-label="Mostrar u ocultar los subapartados de ${g.m[1].replace(/"/g,"")}">▸</button>`:`<span class="tgs"></span>`}<button data-go="${g.m[0]}">${g.m[1]}</button></span>${g.s.length?`<ul class="subs" hidden>${g.s.map(s=>`<li class="sub"><button data-go="${s[0]}">${s[1]}</button></li>`).join("")}</ul>`:""}</li>`).join("")}</ol>`;
 }
 function tocSet(li,ab){const u=li.querySelector(".subs"),b=li.querySelector(".tgl");if(!u)return;u.hidden=!ab;b.setAttribute("aria-expanded",ab?"true":"false");b.textContent=ab?"▾":"▸"}
 function intro(c){
@@ -892,7 +925,7 @@ function pkSet(v){try{v?sessionStorage.setItem("pk",v):sessionStorage.removeItem
 function pkVis(){try{return sessionStorage.getItem("pv")!=="0"}catch(e){return window.__pv!==false}}
 function pkVisSet(v){try{sessionStorage.setItem("pv",v?"1":"0")}catch(e){window.__pv=v}}
 async function pkDec(n,pw){
- const e=CONTENIDO[n].profeEnc,b=x=>Uint8Array.from(atob(x),y=>y.charCodeAt(0));
+ const e=(n==="ac1"?COMPLEMENTARIAS.profeEnc:CONTENIDO[+n].profeEnc),b=x=>Uint8Array.from(atob(x),y=>y.charCodeAt(0));
  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b(e.s),iterations:150000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(e.i)},k,b(e.d))));
@@ -912,7 +945,7 @@ function pkQuitar(){const eye=document.getElementById("pkeye");if(eye)eye.remove
 async function pkInit(){
  const slot=document.querySelector(".pkslot");if(!slot){pkQuitar();return}
  const pw=pkGet();if(!pw){pkQuitar();return}
- try{pkPaint(slot,await pkDec(+slot.dataset.n,pw))}catch(e){pkSet("");pkQuitar()}
+ try{pkPaint(slot,await pkDec(slot.dataset.n,pw))}catch(e){pkSet("");pkQuitar()}
 }
 document.addEventListener("click",async ev=>{
  const b=ev.target.closest("[data-pk]");if(!b)return;
@@ -920,14 +953,14 @@ document.addEventListener("click",async ev=>{
  if(d==="ojo"){pkVisSet(!pkVis());pkEye();return}
  if(d==="cerrar"){pkSet("");pkQuitar();const sl=document.querySelector(".pkslot");sl.innerHTML=`<button type="button" class="pkb" data-pk="${sl.dataset.n}" aria-label="·">·</button>`;return}
  if(d==="ok"){const sl=b.closest(".pkslot"),inp=sl.querySelector("input"),pw=inp.value;
-  try{const it=await pkDec(+sl.dataset.n,pw);pkSet(pw);pkVisSet(true);pkPaint(sl,it)}catch(e){inp.value="";inp.placeholder="no";inp.classList.add("mal")}
+  try{const it=await pkDec(sl.dataset.n,pw);pkSet(pw);pkVisSet(true);pkPaint(sl,it)}catch(e){inp.value="";inp.placeholder="no";inp.classList.add("mal")}
   return}
- if(/^\d+$/.test(d)){const sl=b.closest(".pkslot");
+ if(/^(\d+|ac1)$/.test(d)){const sl=b.closest(".pkslot");
   sl.innerHTML=`<form class="pkf"><input type="password" autocomplete="off" aria-label="·" placeholder="···"><button type="button" class="btn" data-pk="ok">OK</button></form>`;
   const f=sl.querySelector("form"),inp=sl.querySelector("input");f.addEventListener("submit",e=>{e.preventDefault();f.querySelector("[data-pk=ok]").click()});inp.focus()}
 });
 function complementarias(){
- app.innerHTML=`<a class="back" href="#/">Volver a las unidades</a><div class="panel"><h2>Actividades complementarias</h2><p class="nota-i">Proyectos que no pertenecen a una sola unidad: salidas, películas y retos en los que aplicas lo aprendido.</p>${COMPLEMENTARIAS.map(a=>actividad(a[0],a[1])).join("").replace(/<details class="act"/g,'<details class="act" open')}</div>`;
+ app.innerHTML=`<a class="back" href="#/">Volver a las unidades</a><div class="panel"><h2>Actividades complementarias</h2><p class="nota-i">Proyectos que no pertenecen a una sola unidad: salidas, películas y retos en los que aplicas lo aprendido.</p>${COMPLEMENTARIAS.map(a=>actividad(a[0],a[1])).join("").replace(/<details class="act"/g,'<details class="act" open')}${COMPLEMENTARIAS.profeEnc?`<div class="pkslot" data-n="ac1"><button type="button" class="pkb" data-pk="ac1" aria-label="·" title="">·</button></div>`:""}</div>`;
  document.title="Actividades complementarias · Imagen y Sonido";
  scrollTo(0,0);
 }
